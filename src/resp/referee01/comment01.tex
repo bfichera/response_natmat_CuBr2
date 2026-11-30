@@ -1,32 +1,69 @@
 % TODO
 % Add the NEW figure to the supplemental material too
 
-Plan:
-\begin{enumerate}
-\item Change figure 1 to show a heatmap plot of the change in SHG intensity vs time
-\item Include the equilibrium data as well just to show it but no need for integration regions now \textcolor{red}{Still need to do}
-\item Update the language to soften any statement that kind of relies on there being no additional contribution \textcolor{red}{Still need to check, maybe there is no such language?}
-\item Decide what approach to take
-\begin{enumerate}
-\item Option 1: Tell the reviewer look, we know there is this additional contribution, this was accounted for in the supplementary material. However, if you look at the change in SHG, it appears to satisfy the constraint they suggested. This is correct, but what's REALLY going on is more complicated; there's heterodyning between the background and the signal
-\item Option 2: Tell the reviewer the whole story. There is this background. This is what the "pure" signal looks like. This is what the total signal looks like. If do the fitting, you can see that everything works out. However, to show this fitting, we would have to explain that we think it's possible to remove the background signal. That invites questions like, why don't you repeat the measurement on the background free signal?
-\end{enumerate}
-\item Internally we know that everything works out in detail from Bryan's fits
-\end{enumerate}
+We thank the referee very much for making this comment.
+The referee is correct that, if the ferroelectric polarization were the only contribution to the equilibrium \gls{shg} signal, then the \PS and \SS channels should exhibit \gls{shg} minima at similar incident plane orientations (although we know of no symmetry requirement that forces the same of the \gls{shg} maxima; this may be the result of some confusing wording on our part regarding the angle of the polarization relative to the sample orientation, see our response to the referee's subsequent comment about the incident angle).
+The resolution to this is to note that the static \gls{shg} signal we observe is due to a combination of the ferroelectric contribution described in equation 1, plus a background contribution that comes from surface adsorbates.
+Such a background is impossible to avoid with \ce{CuBr2} as the material is highly hygroscopic.\citep{pubchem_CuBr2,ashford2024cupricbromide}
+This additional contribution lifts the nodes in the \SS signal and causes the discrepancy noted by the referee.
+As discussed below, the angle-resolved difference patterns actually \emph{do} satisfy the referee's criterion, which is consistent with our expectation that only the ferroelectric \gls{shg} contribution varies with delay.
+The existence of an additional background signal was noted in the Supplementary Material, section S5, and is also apparent as a residual intensity above $T_c$ in Fig. 2c.
+Importantly, nowhere in the main text did we state or rely on the equilibrium signal being background-free.
+However, clearly this point needs to be brought further into view to avoid potential confusion.
+To fix this, we have clearly stated the existence of the background signal in the results section of the main text.
 
-We thank the referee to their close consideration of this point.
-The referee is correct that the \gls{shg} signal, if it were purely due to the ferroelectric polarization vector, should have minima at equivalent positions for the \PS and \SS polarization channels.
-The resolution to this is to note that the static \gls{shg} signal we observe is due to a combination of the ferroelectric contribution described in equation 1, plus a background contribution that we believe comes from surface adsorbates.
-Indeed, this additional contribution lifts the nodes in the \SS signal and causes the discrepancy noted by the referee.
-The existence of this background signal was noted in the Supplementary Material, section S5, and nowhere in the main text did we state or rely on the observed signal being background-free.
-However, clearly this point needs to be brought further into view to avoid confusion.
-To fix this, we have both restructured Figure 3 and clearly stated the existence of the background signal in the results section of the main text.
+One potential concern in the presence of such a background signal is that the \gls{trshg} oscillation assigned to the multiferroic \higgs mode, which is the main subject of this work, may actually be due to the background signal and not related to the ferroelectricity.
+However, multiple lines of reasoning refute this.
+First, the frequency of the mode softens at $T_c$, and its amplitude goes to zero, which directly implicates the mode in the multiferroic phase transition of \ce{CuBr2}.
 
-Since the implications of this background signal are potentially quite important, we expand here on a few potential sources of confusion. 
-The most important consideration is that, while the equilibrium \gls{shg} signal does indeed violates the referee's contraint, the \textit{change} in that signal following photoexcitation does not.
-This is depicted explicitly in the updated Figure 3 (see below), where the \gls{trshg} signal is shown for \textit{all} angles rather than just a single integration region as in the original figure.
-From this data it may be observed that the \gls{trshg} signal satisfies the geometrical constraint between \PS and \SS that the referee describes.
-Furthermore, we emphasize that the softening of the oscillation frequency close to $T_c$ is direct evidence that the oscillations are related to the phase transition itself and not to the surface adsorbates.
+Second, as mentioned above, the referee's criterion that the ferroelectric \PS and \SS responses should be zero at the same angle may actually be tested of the \emph{nonequilibrium} signal.
+Namely, since we expect the \gls{shg} intensity difference to come from the ferroelectric component of the \gls{shg} only, if the ferroelectric component is zero at some angle, then the change in the \gls{shg} at that angle should also be zero.
+Thus, the zeros of the \gls{trshg} signal should satisfy the referee's criterion and occur at similar angles in \PS and \SS.
+
+To see this more precisely, let us denote the \gls{shg} intensity at an angle $\phi$ and time $\Delta t$ after photoexcitation by the heterodyned sum $\shgP{total}$ of a static background contribution $\shgP{background}$ and a ``pure'' ferroelctric contribution $\shgP{FE}$:
+
+\begin{equation}
+\label{eq:deltaishg}
+\begin{aligned}
+\Delta I_\mathrm{SHG}(\phi, \Delta t) &= \left|\eoutshgP{total}{\phi, \Delta t}\right|^2 - \left|\eoutshgP{total}{\phi, -\infty}\right|^2\\
+&= \left|\eoutsum{background}{\phi}{FE}{\phi, \Delta t}\right|^2 - \left|\eoutsum{background}{\phi}{FE}{\phi, -\infty}\right|^2\\
+&= \begin{aligned}[t]
+       &\left(\eoutsum{background}{\phi}{FE}{\phi, -\infty}\right)^*\times\left(\eoutdiff{FE}{\phi, \Delta t}{FE}{\phi, -\infty}\right)\\
+       &+ \mathrm{c.c.} + \mathcal{O}\left(\left|\shgdP{FE}\right|^2\right)
+   \end{aligned}
+\end{aligned}
+\end{equation}
+
+Here, $\hat{e}_\mathrm{out}(\phi)$ denotes the outgoing light polarization vector (which may be either $P$- or $S$-polarized), and the $\hat{e}_\mathrm{in}$ unit vectors are contained in the $\phi$-dependence of $\shgP{...}$.
+
+Let us consider the zeroes of $\Delta I_\mathrm{SHG}(\phi, \Delta t)$.
+By definition, for a \higgs mode we have 
+\[
+\shgP{FE}(\phi, \Delta t) = f(\Delta t)\shgP{FE}(\phi, -\infty)
+\]
+for some damped harmonic oscillator function $f(\Delta t)$.
+Thus, \cref{eq:deltaishg} reduces to
+\[
+\Delta I_\mathrm{SHG}(\phi, \Delta t) = \begin{aligned}[t]
+       &\left(\eoutsum{background}{\phi}{FE}{\phi, -\infty}\right)^*\\
+       &\times\left(\left[f(\Delta t) - 1\right]\eoutshgP{FE}{\phi, -\infty}\right) + \mathrm{c.c.} + \mathcal{O}\left(\left|\shgdP{FE}\right|^2\right)
+\end{aligned}
+\]
+That is, any zero of $\Delta I_\mathrm{SHG}(\phi, \Delta t)$ must also be a zero of $\shgP{FE}(\phi, -\infty)$.
+
+Armed with this result, we can now test the referee's statement: do the zeros of $\shgP{FE}(\phi, -\infty)$ occur at the same angle for \PS and \SS?
+To answer this question, we have plotted the full $\phi$-dependent \gls{trshg} response below (Referee Reply Fig. 1), which we have also added as a new supplementary figure in the updated manuscript.
+From this figure, it is apparent that the referee's criterion is upheld.
+There are four zeros in the \SS \gls{trshg} response (white color; i.e. where the colormap crosses from red to blue).
+These four zeros occur exactly at the four "peak bottoms" of the \PS signal (although only two of these are enforced by the symmetry rule mentioned by the referee).
+That these zeros occur at the apparent peak bottoms of \PS and not \ang{90} orthogonal to the \PS \gls{trshg} maxima is due to the low symmetry of the susceptibility tensor, which allows the signal to have all six of the Fourier components permitted by the formula $I^{2\omega}(\phi)=|\hat{e}^\mathrm{out}(\phi)_i\chi_{ijk}\hat{e}^\mathrm{in}_j(\phi) \hat{e}^\mathrm{in}_k(\phi)|^2$.
+In particular, the zeros can occur as little as \ang{30} away from the maxima.
+
+Finally, we note that it is clear from this figure that the signal is heterodyned, as there are angles where the intensity difference lies \emph{above} the baseline.
+
+Taken together with the softening of the mode frequency close to $T_c$, the angle dependence of the \gls{trshg} response thus allows us to state confidently that the \gls{trshg} signal originates from the ferroelectric polarization.
+We are extraordinarily grateful that the referee made this comment, as it caused us to think quite deeply about the origin of the \gls{trshg} response.
+We believe the manuscript is much stronger as a result.
 
 In summary, the referee brings up a very important point and we apologize for the confusion about this in the originally submitted manuscript.
 We have made the following changes to the manuscript to make this point more clear.
@@ -35,8 +72,7 @@ We have made the following changes to the manuscript to make this point more cle
 \item One potential source of confusion was from the sentence, ``The SHG intensity below $T_c$ (Fig. 2) is thus a direct probe of the electric polarization in \ce{CuBr2}, where the dependence on the polarization of the incident electric field is given by Eq. (1).'', on line 98.
 This sentence is actually trivially incorrect as a background contribution is already visible in the intensity above $T_c$.
 We have replaced this sentence by: ``The SHG intensity below $T_c$ (Fig. 2) thus probes the electric polarization in \ce{CuBr2}, where the dependence on the polarization of the incident electric field is given by Eq. (1) heterodyned with a non-ferroelectric contribution from the surface of the sample.''
-\item A second source of confusion we believe stemmed from not showing the full, angle-resolved time dependence of the \gls{shg} intensity in Figure 3.
-This is now depicted in a new figure in the supplemental material.
+\item As discussed above, we have reproduced the full angle-resolved different intensity map in the supplemental material, in a new figure that we reproduce here for clarity.
 \setcounter{figure}{2}
 \begin{figure}
 \centering
@@ -55,6 +91,68 @@ Red solid lines depict the best fit to the line profiles using a sum of two harm
 \item We have expanded the discussion of the background signal in the supplementary material, section S5. \textcolor{green}{TODO: This is where we would explain everything about the heterodyning, etc. if Nuh thinks we should do that.}
 \end{enumerate}
 \end{changesmade}
+
+% TODO
+% Also need to mention the change to the methods section in a "minor fixes" section
+
+% TODO
+% Think: is it another potential concern is that we can't assign to higgs mode?
+% We discussed this already
+
+% Plan:
+% \begin{enumerate}
+% \item Change figure 1 to show a heatmap plot of the change in SHG intensity vs time
+% \item Include the equilibrium data as well just to show it but no need for integration regions now \textcolor{red}{Still need to do}
+% \item Update the language to soften any statement that kind of relies on there being no additional contribution \textcolor{red}{Still need to check, maybe there is no such language?}
+% \item Decide what approach to take
+% \begin{enumerate}
+% \item Option 1: Tell the reviewer look, we know there is this additional contribution, this was accounted for in the supplementary material. However, if you look at the change in SHG, it appears to satisfy the constraint they suggested. This is correct, but what's REALLY going on is more complicated; there's heterodyning between the background and the signal
+% \item Option 2: Tell the reviewer the whole story. There is this background. This is what the "pure" signal looks like. This is what the total signal looks like. If do the fitting, you can see that everything works out. However, to show this fitting, we would have to explain that we think it's possible to remove the background signal. That invites questions like, why don't you repeat the measurement on the background free signal?
+% \end{enumerate}
+% \item Internally we know that everything works out in detail from Bryan's fits
+% \end{enumerate}
+% 
+% We thank the referee to their close consideration of this point.
+% The referee is correct that the \gls{shg} signal, if it were purely due to the ferroelectric polarization vector, should have minima at equivalent positions for the \PS and \SS polarization channels.
+% The resolution to this is to note that the static \gls{shg} signal we observe is due to a combination of the ferroelectric contribution described in equation 1, plus a background contribution that we believe comes from surface adsorbates.
+% Indeed, this additional contribution lifts the nodes in the \SS signal and causes the discrepancy noted by the referee.
+% The existence of this background signal was noted in the Supplementary Material, section S5, and nowhere in the main text did we state or rely on the observed signal being background-free.
+% However, clearly this point needs to be brought further into view to avoid confusion.
+% To fix this, we have both restructured Figure 3 and clearly stated the existence of the background signal in the results section of the main text.
+% 
+% Since the implications of this background signal are potentially quite important, we expand here on a few potential sources of confusion. 
+% The most important consideration is that, while the equilibrium \gls{shg} signal does indeed violates the referee's contraint, the \textit{change} in that signal following photoexcitation does not.
+% This is depicted explicitly in the updated Figure 3 (see below), where the \gls{trshg} signal is shown for \textit{all} angles rather than just a single integration region as in the original figure.
+% From this data it may be observed that the \gls{trshg} signal satisfies the geometrical constraint between \PS and \SS that the referee describes.
+% Furthermore, we emphasize that the softening of the oscillation frequency close to $T_c$ is direct evidence that the oscillations are related to the phase transition itself and not to the surface adsorbates.
+% 
+% In summary, the referee brings up a very important point and we apologize for the confusion about this in the originally submitted manuscript.
+% We have made the following changes to the manuscript to make this point more clear.
+% \begin{changesmade}
+% \begin{enumerate}
+% \item One potential source of confusion was from the sentence, ``The SHG intensity below $T_c$ (Fig. 2) is thus a direct probe of the electric polarization in \ce{CuBr2}, where the dependence on the polarization of the incident electric field is given by Eq. (1).'', on line 98.
+% This sentence is actually trivially incorrect as a background contribution is already visible in the intensity above $T_c$.
+% We have replaced this sentence by: ``The SHG intensity below $T_c$ (Fig. 2) thus probes the electric polarization in \ce{CuBr2}, where the dependence on the polarization of the incident electric field is given by Eq. (1) heterodyned with a non-ferroelectric contribution from the surface of the sample.''
+% \item A second source of confusion we believe stemmed from not showing the full, angle-resolved time dependence of the \gls{shg} intensity in Figure 3.
+% This is now depicted in a new figure in the supplemental material.
+% \setcounter{figure}{2}
+% \begin{figure}
+% \centering
+% \makebox[\linewidth]{\includegraphics[width=183mm]{fig/fig3.pdf}}
+% \caption[]{
+% \label{fig:fig3}
+% \begin{enumerate*}[label=\caplabel, ref=\capref]
+% \item[] Pump-induced change in the \gls{shg} intensity at \qty{15}{K} in the four polarization channels \item \PP \item \PS \item \SP, and \item \SS.
+% Upper panels (i) depict line profiles computed by averaging the time-resolved signal in a range $\pm \ang{5}$ from the dashed lines in the lower panels (ii).
+% Red solid lines depict the best fit to the line profiles using a sum of two harmonic oscillators (\goldstone and \higgs), with a zero amplitude contstraint for the \goldstone mode in the \PP and \SS channels.
+% \end{enumerate*}
+% }
+% \end{figure}
+% % TODO
+% % Ask Nuh if we should include a whole description of the heterodyning
+% \item We have expanded the discussion of the background signal in the supplementary material, section S5. \textcolor{green}{TODO: This is where we would explain everything about the heterodyning, etc. if Nuh thinks we should do that.}
+% \end{enumerate}
+% \end{changesmade}
 
 % TODO
 % Ask Nuh - should we clarify that we made a mistake declaring the integration
