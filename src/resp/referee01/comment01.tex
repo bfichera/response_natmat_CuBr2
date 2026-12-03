@@ -24,10 +24,10 @@ Thus, all of the tensor elements appearing in the linear combination of \cref{eq
 The same reasoning can be applied for $\phi=\ang{180}$, so we expect zeros in \PS and \SP at both $\phi=\ang{0}$ and $\phi=\ang{180}$.
 
 Clearly---as the referee points out---this is not the case in Fig. 3d.
-The resolution is simply that the static \gls{shg} signal we observe is due to a combination of the ferroelectric contribution described in equation 1 of the main text, plus a background contribution that comes from surface adsorbates.
+The resolution is simply that the static \gls{shg} signal we observe is due to a combination of the ferroelectric contribution described in \cref{eq:shglinearcombo}, plus a background contribution that comes from surface adsorbates.
 Such a background is impossible to avoid with \ce{CuBr2} as the material is highly hygroscopic.\citep{pubchem_CuBr2,ashford2024cupricbromide}
 This additional contribution---which need not be small compared to the ferroelectric contribution---adds intensity in the zeros of the \SS signal and causes the discrepancy noted by the referee.
-As discussed below, the angle-resolved difference patterns actually \emph{do} satisfy the referee's criterion, which is consistent with our expectation that only the ferroelectric \gls{shg} contribution varies with delay, and substantiates our claim that the \gls{trshg} response is due to the ferroelectricity in \ce{CuBr2}.
+As discussed below, the angle-resolved nonequilibrium difference patterns actually \emph{do} satisfy the referee's criterion, which is consistent with our expectation that only the ferroelectric \gls{shg} contribution varies with delay, and substantiates our claim that the \gls{trshg} response is due to the ferroelectricity in \ce{CuBr2}.
 The existence of an additional background signal was noted in the original manuscript in the Supplementary Material, section S5; it is also apparent in the raw data as a residual intensity above $T_c$ in Fig. 2c.
 Futhermore, nowhere in the main text did we state or rely on the equilibrium signal being background-free, so the existence of this background does not affect any conclusions of this work.
 However, clearly this point needs to be brought further into view to make sure we are clear about what is contributing to the \gls{rashg} patterns in equilibrium.
@@ -86,7 +86,7 @@ To further elucidate the pure ferroelectric \gls{shg} contribution, we have crea
 This dataset was fit to equation 1 of the main text with no additional background contribution, and the resulting susceptibility tensor was used as a constraint on the ferroelectric component in the fits to the \gls{rashg} signal of Fig. 3 in the main text.
 The heterodyning between this ferroelectric component and the background signal is now also explicitly depicted in Supplementary Material, Fig. S6 in the updated manuscript (which was previously Supplementary Material, Fig. S4).
 \cref{fig:purestatic} clearly shows referee's criterion satisfied---the zeros occur at the same location in \PP and \SS in the minimal-background setting.
-Note also that the angles \cref{purestatic} where the \SS and \PS contributions are zero are also zero in the \gls{trshg} response depicted in \cref{fig:detailed_trshg} of this document, as predicted by \cref{eq:zerosarethesame} and thereby validating the model.
+Note also that the angles in \cref{fig:purestatic} where the \SS and \PS contributions are zero are also zero in the \gls{trshg} response depicted in \cref{fig:detailed_trshg} of this document, as predicted by \cref{eq:zerosarethesame} and thereby validating the model.
 
 Finally, we note that it is clear from \cref{fig:detailed_trshg} that the signal is heterodyned.
 Indeed, notice that there are angles where the intensity difference lies \emph{above} the baseline) thus validating the model described in \cref{eq:deltaishg}.
@@ -114,7 +114,7 @@ Red solid lines depict the best fit to the line profiles using a sum of two harm
 }
 \end{figure}
 \item We have expanded the discussion of how we fit the static \gls{rashg} patterns in the Supplementary Material, Section S7, and added a new figure (Supplementary Material, Fig. S7), which shows a dataset we took as quickly as possible after cleaving the sample and pumping down, so as to reduce the effect of surface adsorbates.
-That figure is depicted in this document as \cref{fig:purestatic}
+That figure is depicted in this document as \cref{fig:purestatic}.
 \begin{figure}
 \centering
 \makebox[\linewidth]{\includegraphics{fig/purestatic.pdf}}
@@ -126,15 +126,15 @@ That figure is depicted in this document as \cref{fig:purestatic}
 }
 \end{figure}
 \item We modified the former Supplementary Material, Fig. S4 to show the $\phi$ dependence of the background and ferroelectric contributions which heterodyne to create the overall signal of Fig. 3 in the main text.
-This modified figure is depicted in this document as \cref{fig:static}.
+This modified figure is reproduced in this document as \cref{fig:static}.
 \begin{figure}
 \centering
 \makebox[\linewidth]{\includegraphics{fig/static.pdf}}
 \caption[]{
 \label{fig:static}
 \begin{enumerate*}[label=\caplabel, ref=\capref]
-\item[] Fits (red) to static \gls{rashg} data (black) depicted in \cref{fig:fig3}.
-The data is fit to a heterodyned sum of the \glsfmtshort{shg} of ferroelectric origin (\cref{eq:glshg} and a $C_1$ background contribution
+\item[] Fits (red) to static \gls{rashg} data (black) depicted in Fig. 3.
+The data is fit to a heterodyned sum of the \glsfmtshort{shg} of ferroelectric origin (Equation 1) and a $C_1$ background contribution due to surface adsorbates.
 \end{enumerate*}
 }
 \end{figure}
