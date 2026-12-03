@@ -1,13 +1,30 @@
-% TODO
-% We added a new figure to describe the crystal structure.  We should describe
-% that new figure here, and also explain that the CuBr2 planes are not
-% perpendicular to the normal direction. This comes from the Zhao et al. paper.
-
 We thank the referee for noticing this omission.
 The incident angle ($\theta=\ang{10}$) of the fundamental light is indeed important to state.
-This value is not larger than the angle between the y-axis and the c*-axis.
 We have added this value to the methods paragraph.
 
+To make the experimental geometry more clear in relation to the crystal structure of \ce{CuBr2}, we have also added a new figure in the Supplementary Material which depicts the crystal structure of \ce{CuBr2}, and whose caption describes the scattering geometry.
+The figure is reproduced in this document as \cref{fig:crystalstructure}.
+From Zhao et al. (2012), the spin spiral is confined to the plane spanned by the \ce{Cu} and \ce{Br} atoms in a single chain.
+This plane, which defines the $x$ and $y$ axes of Fig. 1 in the main text, is tilted from the $\bm{c}^*$ axis by \ang{30}.
+This value is larger than the $\theta=\ang{10}$ incident angle of the fundamental light.
+
 \begin{changesmade}
-Added the following sentence to the methods section: ``The angle of incidence of the fundamental light was $\theta=\ang{10}$.''
+\begin{enumerate}
+\item Added the following sentence to the methods section: ``The angle of incidence of the fundamental light was $\theta=\ang{10}$.''
+\item Added \cref{fig:crystalstructure} of this document to the Supplementary Material.
+\begin{figure}
+\centering
+\makebox[\linewidth]{\includegraphics[width=10cm]{fig/crystal_structure.pdf}}
+\caption[]{
+\label{fig:crystalstructure}
+\begin{enumerate*}[label=\caplabel, ref=\capref]
+\item[] \textbf{Crystal structure of \ce{CuBr2}.}
+When $\phi=\ang{90}$, the scattering plane of the \gls{shg} experiment, defined by the span of the incoming and outgoing light propogation vectors, is parallel to $\textbf{b}$ and perpendicular to $\textbf{a}$.
+The sample normal is parallel to \textbf{c}$^* \propto \bm{a} \times \bm{b}$.
+From neutron scattering\citep{zhao_cubr2_2012}, the plane containing the \ce{Cu} spin spiral in each chain is coincident with the plane containing the \ce{Cu} and {Br} atoms of that chain.
+Thus, in Fig. 1, the $x$ and $y$ axes are, respectively, the $\bm{b}$ and $\bm{c}$ axes of this figure.
+\end{enumerate*}
+}
+\end{figure}
+\end{enumerate}
 \end{changesmade}
