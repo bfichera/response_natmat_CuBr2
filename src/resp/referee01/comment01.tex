@@ -1,20 +1,40 @@
 % TODO
-% Talk about the static fits that we added
+% Potentially write statement about how the fits are underconstrained
 % TODO
-% Explain why two of the zeros are not trustable
+% Technically from the new fits the y axis is a bit away from the phi=0 axis
+% (or whatever)
 We thank the referee very much for making this comment.
 The referee is correct that, if the ferroelectric polarization were the only contribution to the equilibrium \gls{shg} signal, then the \PS and \SS channels should exhibit \gls{shg} minima at similar incident plane orientations (although we know of no symmetry requirement that forces the same of the \gls{shg} maxima; this may be the result of some confusing wording on our part regarding the angle of the polarization relative to the sample orientation, see our response to the referee's subsequent comment about the incident angle).
-The resolution to this is to note that the static \gls{shg} signal we observe is due to a combination of the ferroelectric contribution described in equation 1, plus a background contribution that comes from surface adsorbates.
-Such a background is impossible to avoid with \ce{CuBr2} as the material is highly hygroscopic.\citep{pubchem_CuBr2,ashford2024cupricbromide}
-This additional contribution lifts the nodes in the \SS signal and causes the discrepancy noted by the referee.
-As discussed below, the angle-resolved difference patterns actually \emph{do} satisfy the referee's criterion, which is consistent with our expectation that only the ferroelectric \gls{shg} contribution varies with delay.
-The existence of an additional background signal was noted in the original manuscript in the Supplementary Material, section S5; it is also apparent in the raw data as a residual intensity above $T_c$ in Fig. 2c.
-Importantly, nowhere in the main text did we state or rely on the equilibrium signal being background-free.
-However, clearly this point needs to be brought further into view to avoid potential confusion.
-To fix this, we have clearly stated the existence of the background signal in the results section of the main text.
 
-One potential concern in the presence of such a background signal is that the \gls{trshg} oscillation assigned to the multiferroic \higgs mode, which is the main subject of this work, may actually be due to the background signal and not related to the ferroelectricity.
-However, multiple lines of reasoning refute this.
+Since it is important to be precise about this, let us spend a moment deriving the referee's criterion about the minima of the \gls{shg} signal from the governing \gls{shg} intensity equation.
+The Ferroelectric contribution to the \gls{rashg} signal is of the form:
+\begin{equation}
+\label{eq:shglinearcombo}
+I_{SHG}(\phi) \propto |\hat{e}_{\mathrm{out}, i}(\phi)\chi_{ijky}P_0\hat{e}_{\mathrm{in},j}(\phi)\hat{e}_{\mathrm{in},k}(\phi)|^2
+\end{equation}
+Where $\hat{e}_\mathrm{in}$ and $\hat{e}_\mathrm{out}$ are the incoming and outgoing light polarization vectors, $P_0$ is the macroscopic ferroelectric dipole moment, and $\chi_{ijkl}$ is constrained by the $C_{2h}$ symmetry of the high-temperature phase.
+Since $x\leftrightarrow -x$ is a symmetry of $C_{2h}$, any tensor element with an odd number of $x$ indices in $\chi_{ijky}$ is identically zero.
+
+% TODO
+% Need to check that everywhere in the paper and this doc I corrected this
+Let us now consider which tensor elements appear in \cref{eq:shglinearcombo} at the special angle $\phi=\ang{0}$, when the scattering plane is perpendicular to the chain axis ($\hat{x}$).
+For the S-outgoing polarizations, we have $\hat{e}_\mathrm{out} \parallel \hat{x}$.
+For the incoming polarizations, we either have $\hat{e}_\mathrm{in} \parallel \hat{x}$ (S) or $\hat{e}_\mathrm{in} \perp \hat{x}$ (P).
+Thus, all of the tensor elements appearing in the linear combination of \cref{eq:shglinearcombo} have either \qty{1} or \qty{3}\ $x$-indices at $\phi=\ang{0}$; i.e., they are identically zero at that angle.
+The same reasoning can be applied for $\phi=\ang{180}$, so we expect zeros in \PS and \SP at both $\phi=\ang{0}$ and $\phi=\ang{180}$.
+
+Clearly---as the referee points out---this is not the case in Fig. 3d.
+The resolution is simply that the static \gls{shg} signal we observe is due to a combination of the ferroelectric contribution described in equation 1 of the main text, plus a background contribution that comes from surface adsorbates.
+Such a background is impossible to avoid with \ce{CuBr2} as the material is highly hygroscopic.\citep{pubchem_CuBr2,ashford2024cupricbromide}
+This additional contribution---which need not be small compared to the ferroelectric contribution---adds intensity in the zeros of the \SS signal and causes the discrepancy noted by the referee.
+As discussed below, the angle-resolved difference patterns actually \emph{do} satisfy the referee's criterion, which is consistent with our expectation that only the ferroelectric \gls{shg} contribution varies with delay, and substantiates our claim that the \gls{trshg} response is due to the ferroelectricity in \ce{CuBr2}.
+The existence of an additional background signal was noted in the original manuscript in the Supplementary Material, section S5; it is also apparent in the raw data as a residual intensity above $T_c$ in Fig. 2c.
+Futhermore, nowhere in the main text did we state or rely on the equilibrium signal being background-free, so the existence of this background does not affect any conclusions of this work.
+However, clearly this point needs to be brought further into view to make sure we are clear about what is contributing to the \gls{rashg} patterns in equilibrium.
+To fix this, we have clearly stated the existence of the background signal in the results section of the main text, and expanded on how we fit the \gls{rashg} signals in the supplementary material.
+
+Before proceeding, we wish to relieve one potential concern that might be worrying in the presence of such a background signal: what if the \gls{trshg} oscillation assigned to the multiferroic \higgs mode, which is the main subject of this work, may actually be due to the background signal and not related to the ferroelectricity?
+Multiple lines of reasoning refute this.
 First, the frequency of the mode softens at $T_c$, and its amplitude goes to zero, which directly implicates the mode in the multiferroic phase transition of \ce{CuBr2}.
 
 Second, as mentioned above, the referee's criterion that the ferroelectric \PS and \SS responses should be zero at the same angle may actually be tested of the \emph{nonequilibrium} signal.
@@ -44,33 +64,40 @@ By definition, for a \higgs mode we have
 \]
 for some damped harmonic oscillator function $f(\Delta t)$.
 Thus, \cref{eq:deltaishg} reduces to
-\[
+\begin{equation}
+\label{eq:zerosarethesame}
 \Delta I_\mathrm{SHG}(\phi, \Delta t) = \begin{aligned}[t]
        &\left(\eoutsum{background}{\phi}{FE}{\phi, -\infty}\right)^*\\
-       &\times\left(\left[f(\Delta t) - 1\right]\eoutshgP{FE}{\phi, -\infty}\right) + \mathrm{c.c.} + \mathcal{O}\left(\left|\shgdP{FE}\right|^2\right)
+       &\times\left(\left[f(\Delta t) - 1\right]\eoutshgP{FE}{\phi, -\infty}\right) + \mathrm{c.c.} + \mathcal{O}\left(\left|\shgdP{FE}\right|^2\right),
 \end{aligned}
-\]
-Since $\eoutsum{background}{\phi}{FE}{\phi, -\infty}$ is nonzero for all $\phi$ (this is simply the equilibrium \gls{shg} amplitude, see the Fig. 3 insets), then any angle where $\shgP{FE}(\phi, -\infty)$ is zero must also be a zero of $\Delta I_\mathrm{SHG}(\phi, \Delta t)$ for all $\Delta t$.\footnote{Strictly speaking, the statement is true only for times $\Delta t^*$ where the \goldstone mode amplitude is zero. However, the \goldstone mode seems to modulate the amplitude of the \PS difference signal much more than its shape, so it suffices for the discussion to consider the full set of delays.}
+\end{equation}
+where ${}^*$ denotes complex conjugation (recall that the $\chi_{ijkl}$ elements are allowed to be complex in general).
+Since $\eoutsum{background}{\phi}{FE}{\phi, -\infty}$ is nonzero for all $\phi$ (this is simply the equilibrium \gls{shg} amplitude, see the Fig. 3 insets), then any angle where $\shgP{FE}(\phi, -\infty)$ is zero must also be a zero of $\Delta I_\mathrm{SHG}(\phi, \Delta t)$ for all $\Delta t$.\footnote{Strictly speaking, the statement is true only for times $\Delta t^*$ where the \goldstone mode amplitude is zero. However, the \goldstone mode seems to modulate the amplitude of the \PS difference signal much more than its shape, so it suffices for this discussion to consider the full set of delays.}
 
-Armed with this result, we can now test the referee's statement: do the zeros of $\shgP{FE}(\phi, -\infty)$ occur at the same angle for \PS and \SS?
+Armed with this result, we can now test the referee's statement: do the zeros of $\shgP{FE}(\phi, -\infty)$ occur $\ang{180}$ apart and at the same angle for \PS and \SS?
 To answer this question, we have plotted the full $\phi$-dependent \gls{trshg} response (\cref{fig:detailed_trshg} of this document), and have added this as a new supplementary figure to the updated manuscript.
 From this figure, it is apparent that the referee's criterion is upheld.
 There are four zeros in the \SS \gls{trshg} response (white color; i.e. where the colormap crosses from red to blue).
-These four zeros occur exactly at the four "peak bottoms" of the \PS signal (although only two of these are enforced by the symmetry rule mentioned by the referee).
+Two of these zeros occur exactly at the ``peak bottoms'' of the \PS signal, where that signal is also zero.
 That these zeros occur at the apparent peak bottoms of \PS and not \ang{90} orthogonal to the \PS \gls{trshg} maxima is due to the low symmetry of the susceptibility tensor, which allows the signal to have all six of the Fourier components permitted by the formula $I^{2\omega}(\phi)=|\hat{e}^\mathrm{out}(\phi)_i\chi_{ijk}\hat{e}^\mathrm{in}_j(\phi) \hat{e}^\mathrm{in}_k(\phi)|^2$.
 In particular, the zeros can occur as little as \ang{30} away from the maxima.
 
-Finally, we note that it is clear from this figure that the signal is heterodyned (notice that there are angles where the intensity difference lies \emph{above} the baseline) thus validating the model described in \cref{eq:deltaishg}.
+To further elucidate the pure ferroelectric \gls{shg} contribution, we have created a new figure in the Supplementary Material (reproduced in this document as \cref{fig:purestatic}) which shows the equilibrium \gls{rashg} signal from a static dataset where we measured the \gls{rashg} signal immediately after pumping down on a freshly cleaved sample (note this is not possible for the time- and rotational anisotropy-resolved \gls{shg} datasets due to the long time required to sweep both the time and angle dimensions).
+This dataset was fit to equation 1 of the main text with no additional background contribution, and the resulting susceptibility tensor was used as a constraint on the ferroelectric component in the fits to the \gls{rashg} signal of Fig. 3 in the main text.
+The heterodyning between this ferroelectric component and the background signal is now also explicitly depicted in Supplementary Material, Fig. S6 in the updated manuscript (which was previously Supplementary Material, Fig. S4).
+\cref{fig:purestatic} clearly shows referee's criterion satisfied---the zeros occur at the same location in \PP and \SS in the minimal-background setting.
+Note also that the angles \cref{purestatic} where the \SS and \PS contributions are zero are also zero in the \gls{trshg} response depicted in \cref{fig:detailed_trshg} of this document, as predicted by \cref{eq:zerosarethesame} and thereby validating the model.
 
-Taken together with the softening of the mode frequency close to $T_c$, the angle dependence of the \gls{trshg} response thus allows us to state confidently that the \gls{trshg} signal originates from the ferroelectric polarization.
+Finally, we note that it is clear from \cref{fig:detailed_trshg} that the signal is heterodyned.
+Indeed, notice that there are angles where the intensity difference lies \emph{above} the baseline) thus validating the model described in \cref{eq:deltaishg}.
+
+Taken together with the softening of the mode frequency close to $T_c$, the angle dependence of the \gls{trshg} response, as well as the minimal-background data depicted in the new figure, thus allow us to state confidently that the \gls{trshg} signal originates from the ferroelectric polarization.
 We are extremely grateful that the referee made this comment, as it caused us to think quite deeply about the origin of the \gls{trshg} response, and we believe the manuscript is much stronger as a result.
-
-We have made the following changes to the manuscript to make this point more clear.
 
 \begin{changesmade}
 \begin{enumerate}
-\item One potential source of confusion was from the sentence, ``The SHG intensity below $T_c$ (Fig. 2) is thus a direct probe of the electric polarization in \ce{CuBr2}, where the dependence on the polarization of the incident electric field is given by Eq. (1).'', on line 98.
-This sentence is actually trivially incorrect as a background contribution is already visible in the intensity above $T_c$.
+\item One source of confusion was likely from the sentence, ``The SHG intensity below $T_c$ (Fig. 2) is thus a direct probe of the electric polarization in \ce{CuBr2}, where the dependence on the polarization of the incident electric field is given by Eq. (1).'', on line 98.
+This sentence, especially the use of the word ``direct'', is actually trivially incorrect as a background contribution is already visible in the intensity above $T_c$.
 We have replaced this sentence by: ``The SHG intensity below $T_c$ (Fig. 2) thus probes the electric polarization in \ce{CuBr2}, where the dependence on the polarization of the incident electric field is given by Eq. (1) heterodyned with a non-ferroelectric contribution from the surface of the sample (see Supplementary Material, section \textcolor{green}{what section?}.''
 \item As discussed above, we have produced the full angle-resolved different intensity map as a new figure in the supplemental material, duplicated in the present document as \cref{fig:detailed_trshg}.
 \setcounter{figure}{0}
@@ -86,10 +113,38 @@ Red solid lines depict the best fit to the line profiles using a sum of two harm
 \end{enumerate*}
 }
 \end{figure}
-% TODO
-% Ask Nuh if we should include a whole description of the heterodyning
+\item We have expanded the discussion of how we fit the static \gls{rashg} patterns in the Supplementary Material, Section S7, and added a new figure (Supplementary Material, Fig. S7), which shows a dataset we took as quickly as possible after cleaving the sample and pumping down, so as to reduce the effect of surface adsorbates.
+That figure is depicted in this document as \cref{fig:purestatic}
+\begin{figure}
+\centering
+\makebox[\linewidth]{\includegraphics{./supgfx/pdf/purestatic.pdf}}
+\captionsetup{singlelinecheck=off}
+\caption[]{
+\label{fig:purestatic}
+\begin{enumerate*}[label=\caplabel, ref=\capref]
+\item[] Fits (red) to static \gls{rashg} data (black) obtained from a freshly cleaved sample, i.e. before the introduction of surface adsorbates.
+\end{enumerate*}
+}
+\end{figure}
+\item We modified the former Supplementary Material, Fig. S4 to show the $\phi$ dependence of the background and ferroelectric contributions which heterodyne to create the overall signal of Fig. 3 in the main text.
+This modified figure is depicted in this document as \cref{fig:static}.
+\begin{figure}
+\centering
+\makebox[\linewidth]{\includegraphics{./supgfx/pdf/static.pdf}}
+\captionsetup{singlelinecheck=off}
+\caption[]{
+\label{fig:static}
+\begin{enumerate*}[label=\caplabel, ref=\capref]
+\item[] Fits (red) to static \gls{rashg} data (black) depicted in \cref{fig:fig3}.
+The data is fit to a heterodyned sum of the \glsfmtshort{shg} of ferroelectric origin (\cref{eq:glshg} and a $C_1$ background contribution
+\end{enumerate*}
+}
+\end{figure}
 \end{enumerate}
 \end{changesmade}
+
+% TODO
+% Ask Nuh if we should include a whole description of the heterodyning
 
 % TODO
 % Also need to mention the change to the methods section in a "minor fixes" section
