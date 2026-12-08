@@ -12,12 +12,35 @@ with $\chi_{ijk}$ defined as in the main text (Eq. 1), will be modulated to a di
 However, the assignment of the \qty{0.05}{THz} mode to the \higgs mode of \ce{CuBr2} only depends on the weaker empirical statement given in the subsequent sentence: ``The \higgs mode\ldots should thus appear in all four \gls{shg} polarization channels (\PP, \PS, \SP, and \SS, each of which measures a different linear combination of $\chi_{ijk}$ elements).''
 %\textcolor{green}{this is probably what the referee means by mixing, so maybe we could say we agree with them}
 
-\textcolor{green}{To see this, first note that, as discussed in the main text, only two single-particle excitations in the multiferroic phase of \ce{CuBr2} are expected to modulate the polarization}---the \higgs mode and the \goldstone mode.
-Now consider the reverse assignment, where the \higgs mode occurs at $\qty{0.2}{THz}$ and strongly modulates the \PS and \SP channels only, leaving the parallel channels untouched.
-In that case, an exact cancellation between $\chi_{ijk}$ and $\chiback_{ijk}$ must be happening to quench the oscillation in the \PP and \SS channels, which is unphysical, especially in light of the fact that the \qty{0.2}{THz} oscillation was never seen in the parallel channels across many different samples.
-\textcolor{green}{In addition, the background contribution is static -- namely, there are no oscillations in the observed SHG signal for temperatures above the Neel temperature (see Fig. S1 in the Supplementary Material). This provides additional support that such a cancellation cannot happen at all times. }
-Thus, the appearance of the \qty{0.05}{THz} oscillation in all polarization channels at similar magnitude is highly suggestive that this oscillation is due to the amplitude mode of the multiferroic order.
-Certainly, this is the most definitive evidence that can be provided by \gls{trshg}, in the presence of a nonzero $\chiback_{ijk}$.
+%\textcolor{green}{To see this, first note that, as discussed in the main text, only two single-particle excitations in the multiferroic phase of \ce{CuBr2} are expected to modulate the polarization}---the \higgs mode and the \goldstone mode. Now consider the reverse assignment, where the \higgs mode occurs at $\qty{0.2}{THz}$ and strongly modulates the \PS and \SP channels only, leaving the parallel channels untouched. In that case, an exact cancellation between $\chi_{ijk}$ and $\chiback_{ijk}$ must be happening to quench the oscillation in the \PP and \SS channels, which is unphysical, especially in light of the fact that the \qty{0.2}{THz} oscillation was never seen in the parallel channels across many different samples. \textcolor{green}{In addition, the background contribution is static -- namely, there are no oscillations in the observed SHG signal for temperatures above the Neel temperature (see Fig. S1 in the Supplementary Material). This provides additional support that such a cancellation cannot happen at all times. }
+%Thus, the appearance of the \qty{0.05}{THz} oscillation in all polarization channels at similar magnitude is highly suggestive that this oscillation is due to the amplitude mode of the multiferroic order. Certainly, this is the most definitive evidence that can be provided by \gls{trshg}, in the presence of a nonzero $\chiback_{ijk}$.
+
+\textcolor{magenta}{To see this, first note that, as discussed in the main text, only two single-particle excitations in the multiferroic phase of \ce{CuBr2} are expected to modulate the polarization: the \higgs mode and the \goldstone mode.
+Now consider the reverse assignment, in which the \higgs mode occurs at \qty{0.2}{THz} and modulates only the \PS and \SP channels, leaving the parallel channels untouched.
+Since the \higgs mode modulates the magnitude of the polarization, $P_0 \to P_0 + \delta P$, the SHG intensity in a given polarization channel $c$ is
+\begin{equation}
+I_c \propto \left|\left[\chi_{ijky}\,(P_0 + \delta P) + \chiback_{ijk}\right]\hat{e}^{\rm out}_i \hat{e}^{\rm in}_j \hat{e}^{\rm in}_k\right|^2 .
+\end{equation}
+Defining the channel projections $\chi_c \equiv \chi_{ijky}\,\hat{e}^{\rm out}_i \hat{e}^{\rm in}_j \hat{e}^{\rm in}_k$ and \\
+$\chiback_c \equiv \chiback_{ijk}\,\hat{e}^{\rm out}_i \hat{e}^{\rm in}_j \hat{e}^{\rm in}_k$, the change in intensity to linear order in $\delta P$ is
+\begin{equation}
+\Delta I_c \propto 2\left(P_0\,|\chi_c|^2 + \mathrm{Re}\!\left[\chiback_c{}^{*}\chi_c\right]\right)\delta P .
+\end{equation}
+The first term is positive-definite and nonzero in every channel in which the order-induced SHG is nonzero.
+Moreover, the background is static: no coherent oscillations are observed in the SHG signal above $T_c$ (see Fig.~S1 in the Supplementary Material).
+In the reverse assignment, the oscillation in the \PP and \SS channels could therefore vanish only if the static background exactly cancelled the prefactor above.
+Since this prefactor depends on $P_0$, which varies strongly with temperature below $T_c$, such a cancellation could hold at most at a single temperature, and certainly not across the range of temperatures and the many samples in which the \qty{0.2}{THz} oscillation was never observed in the parallel channels.
+The reverse assignment is therefore excluded, and the appearance of the \qty{0.05}{THz} oscillation with comparable amplitude in all polarization channels strongly supports its identification as the amplitude mode of the multiferroic order.
+This is, to our knowledge, the most definitive evidence that \gls{trshg} alone can provide in the presence of a nonzero $\chiback_{ijk}$.
+}
+
+\textcolor{magenta}{The referee also points out that the rotation of the polarization associated with the \goldstone mode could mix the susceptibility components. While such mixing is present in general, it does not affect the \higgs signal at the order relevant to our experiment. Writing $\vec{P} = (P_0 + \delta P_y)\hat{y} + \delta P_z\hat{z}$, the SHG intensity in a given channel $c$ is
+\begin{equation}
+I_c \propto \left|A_c + \chi^y_c\,\delta P_y + \chi^z_c\,\delta P_z\right|^2 ,
+\end{equation}
+where $A_c$ is the static SHG amplitude and $\chi^y_c$ ($\chi^z_c$) denotes the projection of $\chi_{ijky}$ ($\chi_{ijkz}$) onto channel $c$. To linear order in the fluctuations, the contributions of the two modes are additive: the \higgs mode enters only through $\chi_{ijky}$, at its own frequency, while the rotation of the polarization enters only through $\chi_{ijkz}$, at the frequency of the \goldstone mode. Mixing between the two appears only through the cross term $\propto \delta P_y\,\delta P_z$, which is second order in the fluctuations. Since the pump-induced changes in the SHG intensity are small (a few percent of the static signal), the experiment is in the linear regime, and the oscillation at \qty{0.05}{THz} reflects a modulation of $\chi_{ijky}$ alone. }
+
+\textcolor{red}{Ajesh to Bryan: do you agree with the last sentence and in general?}
 
 We would also like to emphasize again that the argument for the \qty{0.05}{THz} mode being a \higgs oscillation is supported not only by the polarization dependence of the \gls{trshg} response, but also by the softening of its frequency with temperature, the small energy scale which precludes any structural component of the modulation, and the exclusion of other potential sources described at length in the main text and supplementary material.
 Nevertheless, the referee raises an important point and calls attention to an aspect of our explanation that was misleading.
@@ -28,6 +51,6 @@ We hope that this resolves any confusion highlighted by this comment and thank t
 Replace the affected sentence with: ``According to Eq. 1, the \higgs mode should therefore appear in all four \gls{shg} polarization channels (\PP, \PS, \SP, and \SS, each of which measures a different linear combination of $\chi_{ijk}$ elements\citep{boyd}), even in the presence of a nonzero background signal.''
 \end{changesmade}
 
-\textcolor{red}{Want to hear what people think of this response??}
+\textcolor{magenta}{Ajesh: I added a subsection in the SI under the section "excluded possibilities". Is that okay?}
 
-\textcolor{green}{Can probably say that the background signal is expected to be a constant, whereas the $\chi$ coming from the ferrelectricity is oscillating. So this cannot explain the oscillation-quenching. Furthermore, this is true for different samples and different temperatures. Thus, the background signal does not affect anything qualitatively. }
+\textcolor{red}{Want to hear what people think of this response??}
