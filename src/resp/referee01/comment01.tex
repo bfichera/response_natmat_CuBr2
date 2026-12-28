@@ -21,7 +21,7 @@ Let us now consider which tensor elements appear in \cref{eq:shglinearcombo} at 
 For the S-outgoing polarizations, we have $\hat{e}_\mathrm{out} \parallel \hat{x}$.
 For the incoming polarizations, we either have $\hat{e}_\mathrm{in} \parallel \hat{x}$ (S) or $\hat{e}_\mathrm{in} \perp \hat{x}$ (P).
 Thus, all of the tensor elements appearing in the linear combination of \cref{eq:shglinearcombo} have either \qty{1} or \qty{3}\ $x$-indices at $\phi=\ang{0}$; i.e., they are identically zero at that angle.
-The same reasoning can be applied for $\phi=\ang{180}$, so we expect zeros in \PS and \SP at both $\phi=\ang{0}$ and $\phi=\ang{180}$.
+The same reasoning can be applied for $\phi=\ang{180}$, so we expect zeros in \PS and \SS at both $\phi=\ang{0}$ and $\phi=\ang{180}$.
 
 Clearly---as the referee points out---this is not the case in Fig. 3d.
 The resolution is simply that the static \gls{shg} signal we observe is due to a combination of the ferroelectric contribution described in \cref{eq:shglinearcombo}, plus a background contribution that comes from surface adsorbates.
@@ -29,7 +29,7 @@ Such a background is impossible to avoid with \ce{CuBr2} as the material is high
 This additional contribution---which need not be small compared to the ferroelectric contribution---adds intensity in the zeros of the \SS signal and causes the discrepancy noted by the referee.
 As discussed below, the angle-resolved nonequilibrium difference patterns actually \emph{do} satisfy the referee's criterion, which is consistent with our expectation that only the ferroelectric \gls{shg} contribution varies with delay, and substantiates our claim that the \gls{trshg} response is due to the ferroelectricity in \ce{CuBr2}.
 The existence of an additional background signal was noted in the original manuscript in the Supplementary Material, section S5; it is also apparent in the raw data as a residual intensity above $T_c$ in Fig. 2c.
-Futhermore, nowhere in the main text did we state or rely on the equilibrium signal being background-free, so the existence of this background does not affect any conclusions of this work.
+Furthermore, nowhere in the main text did we state or rely on the equilibrium signal being background-free, so the existence of this background does not affect any conclusions of this work.
 However, clearly this point needs to be brought further into view to make sure we are clear about what is contributing to the \gls{rashg} patterns in equilibrium.
 To fix this, we have clearly stated the existence of the background signal in the results section of the main text, and expanded on how we fit the \gls{rashg} signals in the supplementary material.
 
@@ -38,10 +38,10 @@ Multiple lines of reasoning refute this.
 First, the frequency of the mode softens at $T_c$, and its amplitude goes to zero, which directly implicates the mode in the multiferroic phase transition of \ce{CuBr2}.
 
 Second, as mentioned above, the referee's criterion that the ferroelectric \PS and \SS responses should be zero at the same angle may actually be tested of the \emph{nonequilibrium} signal.
-Namely, since we expect the \gls{shg} intensity difference to come from the ferroelectric component of the \gls{shg} only, if the ferroelectric component is zero at some angle, then the change in the \gls{shg} at that angle should also be zero.
+Namely, since we expect the \gls{shg} intensity difference to come from the ferroelectric component of the \gls{shg} only, if the ferroelectric component is zero at some angle, then the change in the \gls{shg} at that angle should also be zero, for all delays.
 Thus, the zeros of the \gls{trshg} signal should satisfy the referee's criterion and occur at similar angles in \PS and \SS.
 
-To see this more precisely, let us denote the \gls{shg} intensity at an angle $\phi$ and time $\Delta t$ after photoexcitation by the heterodyned sum $\shgP{total}$ of a static background contribution $\shgP{background}$ and a ``pure'' ferroelctric contribution $\shgP{FE}$:
+To see this more precisely, let us denote the \gls{shg} intensity at an angle $\phi$ and time $\Delta t$ after photoexcitation by the heterodyned sum $\shgP{total}$ of a static background contribution $\shgP{background}$ and a ``pure'' ferroelectric contribution $\shgP{FE}$:
 
 \begin{equation}
 \label{eq:deltaishg}
@@ -85,7 +85,7 @@ In particular, the zeros can occur as little as \ang{30} away from the maxima.
 To further elucidate the pure ferroelectric \gls{shg} contribution, we have created a new figure in the Supplementary Material (reproduced in this document as \cref{fig:purestatic}) which shows the equilibrium \gls{rashg} signal from a static dataset where we measured the \gls{rashg} signal immediately after pumping down on a freshly cleaved sample (note this is not possible for the time- and rotational anisotropy-resolved \gls{shg} datasets due to the long time required to sweep both the time and angle dimensions).
 This dataset was fit to equation 1 of the main text with no additional background contribution, and the resulting susceptibility tensor was used as a constraint on the ferroelectric component in the fits to the \gls{rashg} signal of Fig. 3 in the main text.
 The heterodyning between this ferroelectric component and the background signal is now also explicitly depicted in Supplementary Material, Fig. S6 in the revised manuscript (which was previously Supplementary Material, Fig. S4).
-\cref{fig:purestatic} clearly shows referee's criterion satisfied---the zeros occur at the same location in \PP and \SS in the minimal-background setting.
+\cref{fig:purestatic} clearly shows referee's criterion satisfied---the zeros occur at the same location in \PS and \SS in the minimal-background setting.
 Note also that the angles in \cref{fig:purestatic} where the \SS and \PS contributions are zero are also zero in the \gls{trshg} response depicted in \cref{fig:detailed_trshg} of this document, as predicted by \cref{eq:zerosarethesame} and thereby validating the model.
 
 Finally, we note that it is clear from \cref{fig:detailed_trshg} that the signal is heterodyned.
@@ -98,7 +98,8 @@ We are extremely grateful that the referee made this comment, as it caused us to
 \begin{enumerate}
 \item One source of confusion was likely from the sentence, ``The SHG intensity below $T_c$ (Fig. 2) is thus a direct probe of the electric polarization in \ce{CuBr2}, where the dependence on the polarization of the incident electric field is given by Eq. (1).'', on line 98.
 This sentence, especially the use of the word ``direct'', is actually trivially incorrect as a background contribution is already visible in the intensity above $T_c$.
-We have replaced this sentence by: ``The SHG intensity below $T_c$ (Fig. 2) thus probes the electric polarization in \ce{CuBr2}, where the dependence on the polarization of the incident electric field is given by Eq. (1) heterodyned with a non-ferroelectric contribution from the surface of the sample (see Supplementary Material, section S7.''
+We have replaced this sentence by: ``The SHG intensity below $T_c$ (Fig. 2) thus probes the electric polarization in \ce{CuBr2}, where the dependence on the polarization of the incident electric field is given by Eq. (1) heterodyned with a non-ferroelectric contribution from the surface of the sample (see Supplementary Material, section S7).''
+We have also removed the word ``direct'' from one of the section headings in the main text, and from the sentence ``the SHG intensity is a direct measure of the macroscopic electric dipole moment'' in the Supplementary information.
 \item As discussed above, we have produced the full angle-resolved different intensity map as a new figure in the supplemental material, duplicated in the present document as \cref{fig:detailed_trshg}.
 \setcounter{figure}{0}
 \begin{figure}
